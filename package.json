@@ -1,0 +1,11 @@
+{
+  "name": "cloud-ship-test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node --check src/greeting.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "build": "mkdir -p dist && cp src/index.html dist/index.html"
+  }
+}

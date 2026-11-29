@@ -1,0 +1,28 @@
+name: Spike merge
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+  statuses: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ inputs.pr }}
+    steps:
+      - run: gh pr checks "$PR" --required
+      - run: gh pr merge "$PR" --squash
+      - run: gh workflow run deploy.yml --ref main
